@@ -2,15 +2,40 @@ using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    [SerializeField]
+    private PlayerController controller;
+    private GameInput input;
+    private float move;
+    
+    void Awake()
     {
-        
+        input = new GameInput();
     }
 
-    // Update is called once per frame
+    private void OnEnable()
+    {
+        input.Enable();
+    }
+
+    private void OnDisable()
+    {
+        input.Disable();
+    }
+
     void Update()
     {
-        
+        move = input.GamePlay.Move.ReadValue<float>();
+        controller.Move(move);
+
+        if (input.GamePlay.Jump.WasPressedThisFrame())
+        {
+            controller.Jump();
+        }
+
+        if (input.GamePlay.Jump.WasReleasedThisFrame())
+        {
+            controller.JumpRelease();
+        }
     }
 }
