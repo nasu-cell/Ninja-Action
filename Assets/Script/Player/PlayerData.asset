@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   moveSpeed: 5
-  jumpPower: 10
+  jumpPower: 8
   jumpCutRate: 0.5
   wallSlideSpeed: 2
   wallHopPowerX: 3
