@@ -7,6 +7,8 @@ TagManager:
   - Ground
   - Wall
   - Hazzard
+  - Hazard
+  - SavePoint
   layers:
   - Default
   - TransparentFX

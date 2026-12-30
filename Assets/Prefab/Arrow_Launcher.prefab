@@ -128,6 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cdc80359bd108749b630ba2c8024da9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowLauncher
+  stageManager: {fileID: 0}
   animator: {fileID: 606089396476538483}
   arrow: {fileID: -4845626332267126787, guid: 0c11b87ebaabc2044a51546e186b8e71, type: 3}
   firePoint: {fileID: 4145208396776935491}

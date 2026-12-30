@@ -1,7 +1,9 @@
 using UnityEngine;
 
 public class Saw : MonoBehaviour
-{ 
+{
+    [SerializeField]
+    private StageManager stageManager;
     [SerializeField] private Vector2[] points;
 
     [SerializeField]
@@ -15,15 +17,18 @@ public class Saw : MonoBehaviour
     }
     void Update()
     {
-        if (Move())
+        if (stageManager.IsPlaying)
         {
-            if(index == points.Length - 1)
+            if (Move())
             {
-                index = 0;
-            }
-            else
-            {
-                index++;
+                if (index == points.Length - 1)
+                {
+                    index = 0;
+                }
+                else
+                {
+                    index++;
+                }
             }
         }
     }

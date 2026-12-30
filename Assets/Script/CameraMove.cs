@@ -3,13 +3,7 @@ using UnityEngine;
 public class CameraMove : MonoBehaviour
 {
     [SerializeField]
-    private Transform  player;
-
-    [SerializeField]
     private Camera cam;
-
-    [SerializeField]
-    private Rigidbody2D playerRb;
 
     //カメラの移動に関するもの
 
@@ -42,11 +36,24 @@ public class CameraMove : MonoBehaviour
 
     [SerializeField]
     private float maxLookAhead;
-
+    private Transform player;
+    private Rigidbody2D playerRb;
     private float currentLookAhead = 0f;
     private float lookAheadVelocity;
     private float halfHeight;
     private float halfWidth;
+    public void SetPlayer(Transform tr, Rigidbody2D rb)
+    {
+        player = tr;
+        playerRb = rb;
+
+        halfHeight = cam.orthographicSize;
+        halfWidth = cam.orthographicSize * cam.aspect;
+        float targetX = Mathf.Clamp(player.position.x + offSet.x, edgeLeft + halfWidth, edgeRight - halfWidth);
+        float targetY = Mathf.Clamp(player.position.y + offSet.y, edgeDown + halfHeight, edgeUp - halfHeight);
+        Vector3 target = new Vector3(targetX, targetY, transform.position.z);
+        transform.position = target;
+    }
     void LateUpdate()
     {
         halfHeight = cam.orthographicSize;

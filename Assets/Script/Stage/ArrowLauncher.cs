@@ -6,6 +6,8 @@ using System;
 public class ArrowLauncher : MonoBehaviour
 {
     [SerializeField]
+    private StageManager stageManager;
+    [SerializeField]
     private Animator animator;
 
     [SerializeField]
@@ -36,7 +38,7 @@ public class ArrowLauncher : MonoBehaviour
     }
     private async UniTask Fire()
     {
-        while (true)
+        while (stageManager.IsPlaying)
         {
             animator.Play("Arrow_Launcher_Charge", 0, 0);
             await UniTask.Delay(TimeSpan.FromSeconds(chargeTime), cancellationToken : cts.Token);
