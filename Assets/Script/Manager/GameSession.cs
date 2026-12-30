@@ -26,7 +26,7 @@ public class GameSession : MonoBehaviour
 
     public void Miss()
     {
-        missCount++;
+        missCount = Mathf.Min(99, missCount + 1);
     }
     public void Reset()
     {

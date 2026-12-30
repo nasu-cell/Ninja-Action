@@ -28,6 +28,7 @@ public class StageManager : MonoBehaviour
         progress = GameSession.Instance.SavePointId;
         Respawn(GameSession.Instance.SavePointId);
         Progress(GameSession.Instance.SavePointId);
+        uiManager.MissCountUpdate();
     }
     private void OnEnable()
     {

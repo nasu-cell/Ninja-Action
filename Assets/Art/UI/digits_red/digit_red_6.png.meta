@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 23e7fe5cfd78f544bb80d1f53ae75a3d
+guid: fa292a9e041c53e4ca985a7046cc8d11
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3297981699720186052
-    second: text_label_shinchokuritsu_0
+      213: -7903657633766704661
+    second: digit_red_6_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: text_label_shinchokuritsu_0
+      name: digit_red_6_0
       rect:
         serializedVersion: 2
-        x: 38
-        y: 14
-        width: 288
-        height: 109
+        x: 12
+        y: 8
+        width: 80
+        height: 107
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c88f87e1e8c4cd20800000000000000
-      internalID: 3297981699720186052
+      spriteID: be9f709e141905290800000000000000
+      internalID: -7903657633766704661
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      text_label_shinchokuritsu_0: 3297981699720186052
+      digit_red_6_0: -7903657633766704661
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

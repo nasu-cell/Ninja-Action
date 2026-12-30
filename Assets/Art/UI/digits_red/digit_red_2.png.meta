@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 78974d798b562264ab1d359fafd26545
+guid: 323ff879e6865e74fac6dc6eb4b55341
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5979384153772538479
-    second: text_label_kouryakudo_0
+      213: 2887849148657165903
+    second: digit_red_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: text_label_kouryakudo_0
+      name: digit_red_2_0
       rect:
         serializedVersion: 2
-        x: 38
-        y: 14
-        width: 290
-        height: 109
+        x: 10
+        y: 10
+        width: 81
+        height: 105
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f6a363d253a0bf250800000000000000
-      internalID: 5979384153772538479
+      spriteID: f46ef9e0083b31820800000000000000
+      internalID: 2887849148657165903
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      text_label_kouryakudo_0: 5979384153772538479
+      digit_red_2_0: 2887849148657165903
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

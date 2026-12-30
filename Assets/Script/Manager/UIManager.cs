@@ -6,6 +6,9 @@ public class UIManager : MonoBehaviour
     private Sprite[] numbers;
 
     [SerializeField]
+    private Sprite[] redNumbers;
+
+    [SerializeField]
     private Image Number100;
 
     [SerializeField]
@@ -19,6 +22,12 @@ public class UIManager : MonoBehaviour
 
     [SerializeField]
     private GameObject gameClearText;
+
+    [SerializeField]
+    private Image RedNumber10;
+
+    [SerializeField]
+    private Image RedNumber1;
 
     public void GameClearDisplay()
     {
@@ -57,5 +66,14 @@ public class UIManager : MonoBehaviour
         }
         Number1.sprite = numbers[number1];
         Number01.sprite = numbers[number01];
+    }
+    public void MissCountUpdate()
+    {
+        int redNumber1 = GameSession.Instance.MissCount % 10;
+        int redNumber10 = GameSession.Instance.MissCount / 10;
+
+        RedNumber10.sprite = redNumbers[redNumber10];
+        RedNumber1.sprite = redNumbers[redNumber1];
+
     }
 }
