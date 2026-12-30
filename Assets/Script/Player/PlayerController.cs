@@ -134,4 +134,14 @@ public class PlayerController : MonoBehaviour
         s.x = Mathf.Abs(s.x) * dir;
         transform.localScale = s;
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.CompareTag("Hazzard"))
+        {
+            currentState = State.Dead;
+            rb.linearVelocityX = 0f;
+            rb.linearVelocityY = 0f;
+        }
+    }
 }
