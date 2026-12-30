@@ -1,16 +1,61 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]
+    private Sprite[] numbers;
+
+    [SerializeField]
+    private Image Number100;
+
+    [SerializeField]
+    private Image Number10;
+
+    [SerializeField]
+    private Image Number1;
+
+    [SerializeField]
+    private Image Number01;
+
+    [SerializeField]
+    private GameObject gameClearText;
+
+    public void GameClearDisplay()
     {
-        
+        gameClearText.SetActive(true);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ProgressUpdate(int id, int max)
     {
+        float progress = (float)id / max * 100;
+        int progress10 = Mathf.RoundToInt(progress * 10);
+
+        int number01 = progress10 % 10;
+        int number1 = (progress10 / 10) % 10;
+        int number10 = (progress10 / 100) % 10;
+        int number100 = progress10 / 1000;
         
+        if(number100 == 0)
+        {
+            Number100.gameObject.SetActive(false);
+            if(number10 == 0)
+            {
+                Number10.gameObject.SetActive(false);
+            }
+            else
+            {
+                Number10.sprite = numbers[number10];
+                Number10.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            Number100.sprite = numbers[number100];
+            Number100.gameObject.SetActive(true);
+            Number10.sprite = numbers[number10];
+            Number10.gameObject.SetActive(true);
+        }
+        Number1.sprite = numbers[number1];
+        Number01.sprite = numbers[number01];
     }
 }

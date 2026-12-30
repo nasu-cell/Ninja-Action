@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     public enum State { Normal, WallSlide, Dead }
     public enum JumpType { Normal, WallHop, WallKick }
+    public event Action OnDead;
 
     [SerializeField]
     private PlayerData data;
@@ -137,11 +139,18 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("Hazzard"))
+        if(currentState == State.Dead)
+        {
+            return;
+        }
+
+        if(collision.gameObject.CompareTag("Hazard"))
         {
             currentState = State.Dead;
             rb.linearVelocityX = 0f;
             rb.linearVelocityY = 0f;
+            rb.gravityScale = 0f;
+            OnDead?.Invoke();
         }
     }
 }
