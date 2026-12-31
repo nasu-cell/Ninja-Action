@@ -12,12 +12,22 @@ public class PlayerController : MonoBehaviour
     
     [SerializeField]
     private Rigidbody2D rb;
+
+    [SerializeField]
+    private AudioClip jumpSE;
+
+    [SerializeField]
+    private AudioClip hopSE;
+
+    [SerializeField]
+    private AudioClip missSE;
     private State currentState = State.Normal;
     private JumpType lastJump = JumpType.Normal;
     private float move;
     private bool isGround;
     private bool isWallTouch;
     private bool canCutJump;
+    private bool isStopped;
     private int facing = 1;
     private int wallSide = 1;
     private ContactPoint2D[] contacts = new ContactPoint2D[16];
@@ -97,6 +107,7 @@ public class PlayerController : MonoBehaviour
             canCutJump = true;
             rb.linearVelocityY = data.jumpPower;
             lastJump = JumpType.Normal;
+            AudioManager.Instance.PlaySE(jumpSE);
         }
 
         else if (isWallTouch)
@@ -106,6 +117,14 @@ public class PlayerController : MonoBehaviour
 
             float powerX = towardWall ? data.wallHopPowerX : data.wallKickPowerX;
             float powerY = towardWall ? data.wallHopPowerY : data.wallKickPowerY;
+            if (towardWall)
+            {
+                AudioManager.Instance.PlaySE(hopSE);
+            }
+            else
+            {
+                AudioManager.Instance.PlaySE(jumpSE);
+            }
             lastJump = towardWall ? JumpType.WallHop : JumpType.WallKick;
 
             rb.linearVelocity = new Vector2(-wallSide * powerX, powerY);
@@ -136,10 +155,17 @@ public class PlayerController : MonoBehaviour
         s.x = Mathf.Abs(s.x) * dir;
         transform.localScale = s;
     }
+    public void StopPhysics()
+    {
+        isStopped = true;
+        move = 0f;
+        rb.linearVelocity = Vector2.zero;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(currentState == State.Dead)
+        if(currentState == State.Dead || isStopped)
         {
             return;
         }
@@ -147,10 +173,9 @@ public class PlayerController : MonoBehaviour
         if(collision.gameObject.CompareTag("Hazard"))
         {
             currentState = State.Dead;
-            rb.linearVelocityX = 0f;
-            rb.linearVelocityY = 0f;
-            rb.gravityScale = 0f;
+            StopPhysics();
             OnDead?.Invoke();
+            AudioManager.Instance.PlaySE(missSE);
         }
     }
 }

@@ -29,6 +29,13 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private Image RedNumber1;
 
+    [SerializeField]
+    private GameObject menuPanel;
+
+    private void Start()
+    {
+        menuPanel.SetActive(false);
+    }
     public void GameClearDisplay()
     {
         gameClearText.SetActive(true);
@@ -75,5 +82,14 @@ public class UIManager : MonoBehaviour
         RedNumber10.sprite = redNumbers[redNumber10];
         RedNumber1.sprite = redNumbers[redNumber1];
 
+        RedNumber10.gameObject.SetActive(redNumber10 != 0);
+    }
+    public void MenuOpen()
+    {
+        menuPanel.SetActive(true);
+    }
+    public void MenuClose()
+    {
+        menuPanel.SetActive(false);
     }
 }

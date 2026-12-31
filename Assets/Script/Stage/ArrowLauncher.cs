@@ -11,6 +11,12 @@ public class ArrowLauncher : MonoBehaviour
     private Animator animator;
 
     [SerializeField]
+    private AudioSource audioSource;
+
+    [SerializeField]
+    private AudioClip clip;
+
+    [SerializeField]
     private Rigidbody2D arrow;
 
     [SerializeField]
@@ -34,26 +40,31 @@ public class ArrowLauncher : MonoBehaviour
     {
         cts = new CancellationTokenSource();
         direction = (firePoint.position - transform.position).normalized;
-        Fire().Forget();
+        Fire(destroyCancellationToken).Forget();
     }
-    private async UniTask Fire()
+    private async UniTask Fire(CancellationToken ct)
     {
-        while (stageManager.IsPlaying)
+        while (true)
         {
+            await UniTask.WaitUntil(() => stageManager.IsPlaying, cancellationToken: ct);
+
             animator.Play("Arrow_Launcher_Charge", 0, 0);
-            await UniTask.Delay(TimeSpan.FromSeconds(chargeTime), cancellationToken : cts.Token);
+            await UniTask.Delay(TimeSpan.FromSeconds(chargeTime), cancellationToken : ct);
+
+            if (!stageManager.IsPlaying)
+            {
+                animator.Play("Arrow_Launcher_Idle", 0, 0);
+                continue;
+            }
+
             animator.Play("Arrow_Launcher_Fire", 0, 0);
+            audioSource.PlayOneShot(clip);
             Rigidbody2D arrowRb = Instantiate(arrow, firePoint.position, Quaternion.FromToRotation(Vector3.right, direction));
             arrowRb.linearVelocity = direction * speed;
 
-            await UniTask.Delay(TimeSpan.FromSeconds(fireTime), cancellationToken: cts.Token);
+            await UniTask.Delay(TimeSpan.FromSeconds(fireTime), cancellationToken: ct);
             animator.Play("Arrow_Launcher_Idle", 0, 0);
-            await UniTask.Delay(TimeSpan.FromSeconds(interval), cancellationToken: cts.Token);
+            await UniTask.Delay(TimeSpan.FromSeconds(interval), cancellationToken: ct);
         }
-    }
-    private void OnDestroy()
-    {
-        cts.Cancel();
-        cts.Dispose();
     }
 }

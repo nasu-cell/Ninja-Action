@@ -6,6 +6,7 @@ public class PlayerInput : MonoBehaviour
     [SerializeField]
     private PlayerController controller;
     private GameInput input;
+    private StageManager stageManager;
     private float move;
     
     void Awake()
@@ -25,6 +26,11 @@ public class PlayerInput : MonoBehaviour
 
     void Update()
     {
+        if (!stageManager.IsPlaying)
+        {
+            controller.Move(0);
+            return;
+        }
         move = input.GamePlay.Move.ReadValue<float>();
         controller.Move(move);
 
@@ -37,5 +43,9 @@ public class PlayerInput : MonoBehaviour
         {
             controller.JumpRelease();
         }
+    }
+    public void SetStageManager(StageManager stage)
+    {
+        stageManager = stage;
     }
 }

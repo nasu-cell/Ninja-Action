@@ -22,12 +22,10 @@ public class CheckPoint : MonoBehaviour
             }
             else if (type == Type.Save)
             {
-                stageManager.Progress(id);
-                GameSession.Instance.Save(id);
+                stageManager.Save(id);
             }
             else
             {
-                stageManager.Progress(id);
                 stageManager.GameClear();
             }
         }
