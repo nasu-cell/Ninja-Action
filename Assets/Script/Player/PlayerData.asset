@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 937d04134913f384a86722513a5069f2, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
-  moveSpeed: 5
+  moveSpeed: 6
   jumpPower: 8
-  jumpCutRate: 0.5
+  jumpCutRate: 0.3
   wallSlideSpeed: 2
   wallHopPowerX: 3
   wallHopPowerY: 5
-  wallKickPowerX: 10
-  wallKickPowerY: 10
-  groundAccel: 30
+  wallKickPowerX: 12
+  wallKickPowerY: 12
+  groundAccel: 40
   airAccel: 10
