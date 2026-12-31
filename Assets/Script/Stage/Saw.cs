@@ -8,12 +8,25 @@ public class Saw : MonoBehaviour
 
     [SerializeField]
     private float speed;
+
+    [SerializeField]
+    private AudioSource audioSource;
     private Vector2 startPosition;
     private int index = 0;
 
     void Awake()
     {
         startPosition = transform.position;
+    }
+    private void OnEnable()
+    {
+        stageManager.OnGameStop += StopBGM;
+        stageManager.OnGameStart += StartBGM;
+    }
+    private void OnDisable()
+    {
+        stageManager.OnGameStop -= StopBGM;
+        stageManager.OnGameStart -= StartBGM;
     }
     void Update()
     {
@@ -39,5 +52,13 @@ public class Saw : MonoBehaviour
         transform.position = newPosition;
 
         return newPosition == target;
+    }
+    private void StartBGM()
+    {
+        audioSource.Play();
+    }
+    private void StopBGM()
+    {
+        audioSource.Stop();
     }
 }

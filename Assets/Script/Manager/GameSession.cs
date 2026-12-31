@@ -17,20 +17,27 @@ public class GameSession : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        Reset();
+        ResetSession();
     }
     public void Save(int id)
     {
-        savePointId = id;
+        if(id > savePointId)
+        {
+            savePointId = id;
+        }
     }
 
     public void Miss()
     {
         missCount = Mathf.Min(99, missCount + 1);
     }
-    public void Reset()
+    public void ResetSession()
     {
         savePointId = 0;
         missCount = 0;
+    }
+    public void SaveReset()
+    {
+        savePointId = 0;
     }
 }

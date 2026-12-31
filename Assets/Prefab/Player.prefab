@@ -219,6 +219,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   data: {fileID: 11400000, guid: 1c429bcb0321d604492aaf685e93d3b4, type: 2}
   rb: {fileID: 2565543557975941411}
+  jumpSE: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
+  hopSE: {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}
+  missSE: {fileID: 8300000, guid: 5039414d94a6e4e70a5ab9e8833e992a, type: 3}
 --- !u!114 &5510600867262051767
 MonoBehaviour:
   m_ObjectHideFlags: 0
