@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: a6a6057c88d948e4383cf21a91e88ca9
+guid: 5c8c5a08bed5c204f8716f58fc4a2ea4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7418594091964634349
-    second: preview_menu_open_0
+      213: -7594017172619121573
+    second: bg_town_0
+  - first:
+      213: 2089409516220431732
+    second: bg_town_1
+  - first:
+      213: 2135393993270948459
+    second: bg_town_2
+  - first:
+      213: 77391255473094571
+    second: bg_town_3
+  - first:
+      213: 116906826668067934
+    second: bg_town_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +125,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: preview_menu_open_0
+      name: bg_town_4
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1080
+        width: 2048
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: de41d50750424f660800000000000000
-      internalID: 7418594091964634349
+      spriteID: e5c4e53b3265f9100800000000000000
+      internalID: 116906826668067934
       vertices: []
       indices: 
       edges: []
@@ -138,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: dae144a317070f74393eb943f6150a2e
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +160,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      preview_menu_open_0: 7418594091964634349
+      bg_town_0: -7594017172619121573
+      bg_town_1: 2089409516220431732
+      bg_town_2: 2135393993270948459
+      bg_town_3: 77391255473094571
+      bg_town_4: 116906826668067934
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

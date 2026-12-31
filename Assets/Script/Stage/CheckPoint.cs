@@ -26,6 +26,7 @@ public class CheckPoint : MonoBehaviour
             }
             else
             {
+                stageManager.Save(id);
                 stageManager.GameClear();
             }
         }

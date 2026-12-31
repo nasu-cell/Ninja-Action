@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 9112860202839412088, guid: b1a4e580d23ccdf4fb4dc3d74bcb1b22, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -131,9 +131,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Saw
   stageManager: {fileID: 0}
   points:
-  - {x: -3, y: 0}
-  - {x: -3, y: 3}
-  - {x: 0, y: 3}
   - {x: 0, y: 0}
   speed: 2
   audioSource: {fileID: 5030794779244074150}

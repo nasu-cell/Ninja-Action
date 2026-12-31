@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8940622760376348754}
   - component: {fileID: 2075535037023195400}
   - component: {fileID: 1326148279117329914}
+  - component: {fileID: 8377776649256359490}
   m_Layer: 0
   m_Name: CheckFlag
   m_TagString: Untagged
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 9162703240121488457, guid: 66706f18f3848124bb7dd69772193fb4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -158,6 +159,7 @@ MonoBehaviour:
   id: 1
   audioSource: {fileID: 1326148279117329914}
   clip: {fileID: 8300000, guid: 0c008ee3ee72a4362a35be25fa5de043, type: 3}
+  isPassed: 0
 --- !u!82 &1326148279117329914
 AudioSource:
   m_ObjectHideFlags: 0
@@ -255,3 +257,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8377776649256359490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5729481854675650002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f433bdcaea1dd40ba6a531aaa9e0be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
+  stageManager: {fileID: 0}
+  type: 1
+  id: 1

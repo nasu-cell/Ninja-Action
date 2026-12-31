@@ -19,6 +19,8 @@ public class CheckFlag : MonoBehaviour
 
     [SerializeField]
     private AudioClip clip;
+
+    [SerializeField]
     private bool isPassed;
     void Start()
     {
