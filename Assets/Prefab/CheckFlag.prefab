@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8377776649256359490}
   m_Layer: 0
   m_Name: CheckFlag
-  m_TagString: Untagged
+  m_TagString: SavePoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

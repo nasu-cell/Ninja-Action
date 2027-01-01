@@ -24,6 +24,9 @@ public class UIManager : MonoBehaviour
     private GameObject gameClearText;
 
     [SerializeField]
+    private Image RedNumber100;
+
+    [SerializeField]
     private Image RedNumber10;
 
     [SerializeField]
@@ -77,12 +80,15 @@ public class UIManager : MonoBehaviour
     public void MissCountUpdate()
     {
         int redNumber1 = GameSession.Instance.MissCount % 10;
-        int redNumber10 = GameSession.Instance.MissCount / 10;
+        int redNumber10 = (GameSession.Instance.MissCount / 10) % 10;
+        int redNumber100 = GameSession.Instance.MissCount / 100;
 
+        RedNumber100.sprite = redNumbers[redNumber100];
         RedNumber10.sprite = redNumbers[redNumber10];
         RedNumber1.sprite = redNumbers[redNumber1];
 
-        RedNumber10.gameObject.SetActive(redNumber10 != 0);
+        RedNumber100.gameObject.SetActive(redNumber100 != 0);
+        RedNumber10.gameObject.SetActive(redNumber100 != 0 || redNumber10 != 0);
     }
     public void MenuOpen()
     {

@@ -97,6 +97,7 @@ public class StageManager : MonoBehaviour
     {
         Time.timeScale = 1;
         GameSession.Instance.SaveReset();
+        AudioManager.Instance.StopBGM();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     private void Dead()
