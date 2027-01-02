@@ -90,14 +90,13 @@ public class StageManager : MonoBehaviour
     {
         Time.timeScale = 1;
         AudioManager.Instance.StopBGM();
-        GameSession.Instance.SaveReset();
+        GameSession.Instance.ResetSession();
         SceneManager.LoadScene("titleScene");
     }
     public void GameStartFromStart()
     {
         Time.timeScale = 1;
         GameSession.Instance.SaveReset();
-        AudioManager.Instance.StopBGM();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     private void Dead()
